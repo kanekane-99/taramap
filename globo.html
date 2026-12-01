@@ -78,6 +78,12 @@ footer>*{display:flex;align-items:center;min-height:52px;padding:8px 18px;margin
 .alist button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .alist b{display:block;font-weight:500;font-size:12.5px;line-height:1.3}
 .alist small{display:block;font-size:11px;margin-top:1px}
+#loader{position:absolute;inset:0;z-index:4000;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;transition:opacity .45s}
+#loader.done{opacity:0;pointer-events:none}
+#loader p{margin:0;font-size:15px;font-weight:500}
+#loader #pct{font-size:13px}
+#loader .track{width:min(320px,70vw);height:6px;background:rgba(255,255,255,.3)}
+#loader .track i{display:block;height:100%;width:0;background:var(--g);transition:width .2s}
 @media(max-width:760px){
  :root{--w:min(340px,86vw)}
  body{padding:6px}
@@ -106,6 +112,7 @@ footer>*{display:flex;align-items:center;min-height:52px;padding:8px 18px;margin
    <div class="side-head"><h3 id="count">Soggetti coinvolti</h3><input id="q" type="search" placeholder="Cerca per nome o luogo…" aria-label="Cerca per nome o luogo" autocomplete="off"></div>
    <ul id="list"></ul>
   </aside>
+  <div id="loader" role="status" aria-live="polite"><p>Caricamento del globo…</p><div class="track"><i id="bar"></i></div><p id="pct">0%</p></div>
  </main>
  <footer>
   <p class="credits">Progetto dell'Associazione El Tomât, realizzato con il sostegno e il patrocinio del Comune di Buja.<br>I dati raccolti fanno riferimento alle seguenti fonti: Nome Libro 1, Autore 1; Nome Libro 2, Autore 2; Nome Libro 3, Autore 3.</p>
@@ -352,6 +359,34 @@ map.on('styleimagemissing',e=>{const m=/^(pinon|pin)-(\d+)$/.exec(e.id);if(m)pin
   setTimeout(()=>map.easeTo({center:[lon,lat],duration:T,easing:t=>1-Math.pow(1-t,3),essential:true}),0);
  });
 })();
+const loader=document.getElementById('loader'),bar=document.getElementById('bar'),pct=document.getElementById('pct');
+function setProg(p){const v=Math.max(0,Math.min(1,p));bar.style.width=(v*100)+'%';pct.textContent=Math.round(v*100)+'%'}
+// scarica in anticipo le immagini di tutto il globo (fino allo zoom 4, o 3 da telefono): il browser le tiene in memoria e ruotando non servono altre attese
+function preload(){
+ const tpl=BM[Math.min(bmI,BM.length-1)],maxZ=mobile()?3:4,urls=[];
+ for(let z=0;z<=maxZ;z++){const n=1<<z;for(let y=0;y<n;y++)for(let x=0;x<n;x++)urls.push(tpl.replace('{z}',z).replace('{y}',y).replace('{x}',x))}
+ let i=0,done=0;
+ return new Promise(res=>{
+  const next=()=>{
+   if(i>=urls.length)return;
+   fetch(urls[i++],{mode:'cors'}).then(r=>r.ok?r.blob():0).catch(()=>0).then(()=>{done++;setProg(.05+.9*done/urls.length);if(done>=urls.length)res();else next()});
+  };
+  for(let k=0;k<8;k++)next();
+ });
+}
+function startLoader(){
+ let finished=false;
+ const fin=()=>{if(finished)return;finished=true;setProg(1);setTimeout(()=>{loader.classList.add('done');setTimeout(()=>loader.remove(),500)},250)};
+ setTimeout(fin,30000);   // sicurezza: non si resta mai bloccati
+ setProg(.03);
+ const idle=new Promise(r=>map.once('idle',r));
+ let pre=Promise.resolve();
+ const lite=navigator.connection&&navigator.connection.saveData;
+ if(SAT&&!lite&&typeof fetch==='function'){
+  pre=new Promise(r=>{let t=0;const iv=setInterval(()=>{t+=200;if(bmOk||bmI>=BM.length||t>8000){clearInterval(iv);r()}},200)}).then(()=>bmI>=BM.length?0:preload());
+ }
+ Promise.all([idle,pre]).then(fin);
+}
 map.on('zoom',()=>scalePop(curPop));
 map.on('load',()=>{
  const E={type:'FeatureCollection',features:[]};
@@ -360,6 +395,7 @@ map.on('load',()=>{
  map.addLayer({id:'lines',type:'line',source:'lines',paint:{'line-color':LC,'line-width':1.2,'line-opacity':SAT?.5:.4,'line-dasharray':[4,3]}});
  map.addLayer({id:'lines-hi',type:'line',source:'lines',filter:['==',['get','k'],''],paint:{'line-color':LC,'line-width':2.6,'line-opacity':1,'line-dasharray':[4,3]}});
  if(SAT)addBM();
+ startLoader();
  const lay={'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-offset':['get','off']};
  map.addLayer({id:'arrs',type:'symbol',source:'arrs',minzoom:9.5,layout:{...lay,'icon-image':'ring'}});
  map.addLayer({id:'pins',type:'symbol',source:'pins',layout:{...lay,'symbol-z-order':'source','icon-image':['concat','pin-',['to-string',['get','n']]]}});
@@ -379,12 +415,17 @@ const PDF_URL='';
  a.addEventListener('click',e=>{e.preventDefault();a.textContent='PDF in arrivo';clearTimeout(t);t=setTimeout(()=>{a.textContent=label},2200)});
 })();
 
-/* ---- misuratore di fluidità: aggiungi #fps alla fine dell'indirizzo della pagina per vederlo in basso a sinistra ---- */
-if(location.hash==='#fps'){
- const f=document.createElement('div');f.style.cssText='position:absolute;left:8px;bottom:36px;z-index:3000;background:#000;color:#0f0;font:12px monospace;padding:2px 6px';
- document.querySelector('main').appendChild(f);let n=0,t=performance.now();
- map.on('render',()=>{n++;const now=performance.now();if(now-t>1000){f.textContent=Math.round(n*1000/(now-t))+' fps';n=0;t=now}});
+/* ---- misuratore di fluidità: aggiungi #fps in fondo all'indirizzo della pagina (in basso a sinistra) ---- */
+let fpsBox=null;
+function fpsOn(){
+ if(fpsBox)return;
+ fpsBox=document.createElement('div');fpsBox.textContent='… fps';
+ fpsBox.style.cssText='position:absolute;left:8px;bottom:36px;z-index:5000;background:#000;color:#0f0;font:12px monospace;padding:2px 6px';
+ document.querySelector('main').appendChild(fpsBox);let n=0,t=performance.now();
+ map.on('render',()=>{n++;const now=performance.now();if(now-t>1000){fpsBox.textContent=Math.round(n*1000/(now-t))+' fps';n=0;t=now}});
 }
+if(location.hash==='#fps')fpsOn();
+addEventListener('hashchange',()=>{if(location.hash==='#fps')fpsOn()});
 </script>
 </body>
 </html>

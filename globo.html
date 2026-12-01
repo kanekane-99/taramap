@@ -10,13 +10,13 @@
 <style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;unicode-range:U+0052;src:url(data:font/woff2;base64,d09GMgABAAAAAAVwABQAAAAACsQAAAUGAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqP0hWQVJnBmA/U1RBVIEkJygANC9oEQgKgViBSjCEHgE2AiQDDAsIAAQgBYYsByAMBxtXCSgehekWywe0kwTtxLa34HnKqb0/I7Msy4nqAHkbACww2wVgp+kynfdwRYISD8+b5/vJVcpUsokOsaoDHiSlS9ePxly9m3TH/DAN0WP8zX83jYg2taYSCpTEIsk8FJe2SiN64pkupGqEq9rUYXoNAQSwAQBBUAiCAGEKFZPRYyfPJogFYAwAECBMhSqqVTDOxhU7N5Pb1tF+ZfDA8hq2y6tto9Av8IJMDrfhBYdy92gEDQjKDLYTpsJJmOknihG0QrBUt9zJAnWzmg9MEsHIUipSD1cUzP+THCK8YKaZ/ZbxQ38lSwEBkGvqAyBJIwhBNOAJAnXUntTOtWLDnmftTokiL9ucWwahcBWq0ma06RZbSwAki0mgmGzmvZdX4pECGkGJI3dCPQMEAYnJGYVcNR843rKoRqEkAX8IAoDCeoEX/Hh+OMLRB9oOCnZUrRGhtUiihVIzc4xTZK4AtLoUqofLPoF+TAKpUjVin0b9ndhJKxIVpxVTWx0DBc8oXeamOI6O3T+nMWIAaAD8gA8YAeYCAAsAhUIsK2GVRHxRa2XUZ4s9b/n0U45+8kk4LJFbPpfMZ3anFV0dSddnnF3w+acQHtVwjbkfXPigcbOHz0aeODxlQ3PX/CFDuhZuaJny3vi3p88cM6RvxqgZj944+3Bq680pvIpJGxp75vVNXLpkuffwNFkwa/I7M58ZMXHU6I9Hvz1lzuihQ2eNmNbpHQFAAIUGCmkAqkCJ4/wY7gXwguGOalwuIQJEUD5LlFKKE6NmudlofpnpGXUujPWN907ZiYxq+AjLdRy3OKPUNcbAadgBHZsjJ06Mn81msRljenI5Rtlss/zyy1izxcwzY9E5F016l+Fmgfz9ZtnfdNRZc3DmmHXtKq361blM06/Ca2YkHh8o+OILN56XzPLlxd1EInbuO/+5mNbljYoFhdg9u7pXz50++e8EXoSc+pU1FtwQikTClM+2Q57nCwX9IV+1W0FxmUOCu4gWI02gIq5S1wRW////wI5wKQ5RDccZxuVmgtBot1lpFlvRt3CP6oWwCJQTe0hF5ljoGiuUraPPXg5nJBrqD1Kl36ep+0Dym2+KryujxvKy/GTF+Q36/z7hB6Lnq/5zUXVvnMyANlcum37pj/7+1+8MXoQ69bN8A0nXte2gP5lTbtjfzSmcOjUSoqZAxHU3u2foyiVz9fw5z8v2MtH2XE1gR1zVQestBwggcJ8zbuyyWN/ZoNZ/AHy/rxwG/PYNXc5cqL3qA8CPAkDgyQqoR9pA7hII5NL1gbozhRuHEUBTMsY4fFyW72jECgGvQCGh2CukcPiJNCOdIIuGtJCPnixP8VOXh3OITVheoyi2fEAODj9RDFu+IRc3f1CcoFygLLIKyia/ssjDVnU4SN31ugnCajSjbLHVPtuts8ZaOyW1aNKiRdJsa6UlTbDZDjttt8smaZtbV8+yolagnB5rt1ivXCVHoBCta22xvRVXjX/YTlvt0KNRozXWxR+/y0oNVtlik8bZRF1x62rr7VjDYqrX2DxT2hrebKMVtmvWoClv7jXVNHfZMXrHcThz1OOkTmSsPtVzpU9CriO52Rm1CsG4+r+3xRYb7bBIkwbdGrTosmRlifOsk+pca570fcopSnXKulHkLMRNPHJOX0rgKNzMaTT1crQfp56n3mrGTVbYaIJZ9F5nlZm21H3SZhoAzGQqZD2fEHP8WrcBAAAA) format('woff2')}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
 <style>
-:root{--w:clamp(300px,26vw,420px);--g:#00FF80;--grey:#B4B0A5;--ink:#2b2a24;--dark:#33312A;--line:#4a483f;--blue:#004DFF}
+:root{--w:clamp(300px,26vw,420px);--g:#00FF80;--grey:#B4B0A5;--ink:#373327;--dark:#373327;--line:#373327;--blue:#004DFF}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:'Instrument Sans',sans-serif;font-weight:400;color:var(--ink);background:var(--grey);padding:clamp(8px,2vw,28px)}
 .app{height:100%;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--grey)}
 #filters{flex:none;display:flex;border-bottom:1px solid var(--line)}
-#filters button{all:unset;box-sizing:border-box;flex:1 1 auto;text-align:center;cursor:pointer;padding:6px 14px;font-size:14px;font-weight:500;line-height:1.3;color:var(--ink);background:var(--grey);border-left:1px solid var(--line);white-space:nowrap}
+#filters button{all:unset;box-sizing:border-box;flex:1 1 auto;text-align:center;cursor:pointer;padding:5px 14px;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink);background:var(--grey);border-left:1px solid var(--line);white-space:nowrap}
 #filters button:first-child{border-left:0}
 #filters button:hover{background:#a8a499}
 #filters button[aria-pressed=true]{background:var(--dark);color:var(--g)}
@@ -26,8 +26,8 @@ main{flex:1;min-height:200px;position:relative;overflow:hidden;overflow:clip}
 aside{position:absolute;top:0;bottom:0;right:0;width:var(--w);display:flex;flex-direction:column;background:var(--grey);border-left:1px solid var(--line);transition:transform .25s;z-index:1100}
 aside.closed{transform:translateX(100%)}
 .side-head{flex:none;background:var(--g);padding:10px 12px 12px}
-.side-head h3{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.2}
-#q{width:100%;font:400 14px 'Instrument Sans',sans-serif;color:var(--ink);background:#fff;border:0;border-radius:0;padding:8px 10px}
+.side-head h3{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.2}
+#q{width:100%;font:600 14px 'Instrument Sans',sans-serif;color:var(--ink);background:#fff;border:0;border-radius:0;padding:8px 10px}
 #q::placeholder{color:#9a978d}
 #q:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 #list{position:relative;list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
@@ -35,7 +35,7 @@ aside.closed{transform:translateX(100%)}
 #list button:hover{background:#a8a499}
 #list button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 #list button[data-sel]{background:var(--dark);color:var(--g)}
-#list b,#list small{display:block;font-weight:400;font-size:14px;opacity:1}
+#list b,#list small{display:block;font-weight:600;font-size:14px;opacity:1}
 .empty{padding:14px;font-size:14px}
 #handle{all:unset;box-sizing:border-box;position:absolute;right:100%;top:0;width:36px;height:36px;background:var(--g);cursor:pointer;display:flex;align-items:center;justify-content:center}
 #handle:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
@@ -44,7 +44,7 @@ aside.closed{transform:translateX(100%)}
 aside.closed #handle .ic-list{display:block}
 aside.closed #handle .ic-x{display:none}
 footer{flex:none;display:grid;grid-template-columns:1fr calc(var(--w)*.62) calc(var(--w)*.38);border-top:1px solid var(--line)}
-footer>*{display:flex;align-items:center;min-height:52px;padding:8px 18px;margin:0}
+footer>*{display:flex;align-items:center;min-height:0;padding:5px 18px;margin:0}
 .credits{font-size:14px;line-height:1.35}
 .brand{border-left:1px solid var(--line);font-weight:700;font-size:22px;letter-spacing:-.01em}
 .pdf{border-left:1px solid var(--line);font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;cursor:pointer}
@@ -53,11 +53,11 @@ footer>*{display:flex;align-items:center;min-height:52px;padding:8px 18px;margin
 .maplibregl-map{font-family:'Instrument Sans',sans-serif;color:var(--ink)}
 .maplibregl-ctrl-attrib,.maplibregl-ctrl-attrib a{color:var(--ink)!important}
 .maplibregl-popup{z-index:5000}
-.measure{position:absolute;left:-9999px;top:0;visibility:hidden;width:238px;font:400 13.5px/1.4 'Instrument Sans',sans-serif}
-.maplibregl-popup-content{width:270px;padding:14px 16px;border-radius:0;background:#D9D9D9;box-shadow:0 3px 14px rgba(0,0,0,.25);color:var(--ink);font:400 13.5px/1.4 'Instrument Sans',sans-serif;transform-origin:0 100%}
+.measure{position:absolute;left:-9999px;top:0;visibility:hidden;width:238px;font:500 13.5px/1.4 'Instrument Sans',sans-serif}
+.maplibregl-popup-content{width:270px;padding:14px 16px;border-radius:0;background:#D9D9D9;box-shadow:0 3px 14px rgba(0,0,0,.25);color:var(--ink);font:500 13.5px/1.4 'Instrument Sans',sans-serif;transform-origin:0 100%}
 .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip{border:8px solid transparent;border-bottom:none;border-top-color:#D9D9D9;margin-left:6px;align-self:flex-start}
 .maplibregl-popup-close-button{color:var(--ink);font-size:18px;line-height:1;padding:4px 8px}
-.card h3{margin:0 16px 8px 0;font-size:15px;font-weight:500;line-height:1.2}
+.card h3{margin:0 16px 8px 0;font-size:15px;font-weight:700;line-height:1.2}
 .card .tag{display:inline-block;margin:0 0 12px;padding:1px 9px;border-radius:999px;background:#F5E27A;font-size:11px;font-weight:500;line-height:1.5}
 .card .body{max-height:200px;overflow-y:auto;padding-right:4px}
 .card .blk{margin:0 0 8px}
@@ -65,19 +65,19 @@ footer>*{display:flex;align-items:center;min-height:52px;padding:8px 18px;margin
 .card .body p{margin:0}
 .card .body ul{margin:0;padding-left:17px}
 .card .body li{margin:2px 0}
-.card .loc{margin:8px 0 0;font-size:11px}
+.card .loc{margin:8px 0 0;font-size:11px;font-weight:500}
 .nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid rgba(0,0,0,.2);font-weight:500;font-size:12px}
 .nav button{all:unset;cursor:pointer;padding:3px 10px;border:1px solid var(--ink);font-weight:500}
 .nav button:hover{background:var(--dark);color:var(--g)}
 .nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.alist h3{margin:0 16px 4px 0;font-size:15px;font-weight:500;line-height:1.2}
-.alist .cnt{margin:0 0 8px;font-size:12px}
+.alist h3{margin:0 16px 4px 0;font-size:15px;font-weight:700;line-height:1.2}
+.alist .cnt{margin:0 0 8px;font-size:12px;font-weight:500}
 .alist ul{list-style:none;margin:0;padding:0;max-height:240px;overflow-y:auto;border-top:1px solid rgba(0,0,0,.25)}
 .alist button{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 4px;cursor:pointer;border-bottom:1px solid rgba(0,0,0,.2)}
 .alist button:hover{background:rgba(0,0,0,.07)}
 .alist button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .alist b{display:block;font-weight:500;font-size:12.5px;line-height:1.3}
-.alist small{display:block;font-size:11px;margin-top:1px}
+.alist small{display:block;font-size:11px;font-weight:500;margin-top:1px}
 #loader{position:absolute;inset:0;z-index:4000;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;transition:opacity .45s}
 #loader.done{opacity:0;pointer-events:none}
 #loader p{margin:0;font-size:15px;font-weight:500}
@@ -90,7 +90,10 @@ footer>*{display:flex;align-items:center;min-height:52px;padding:8px 18px;margin
  #filters{overflow-x:auto;scrollbar-width:none}
  #filters::-webkit-scrollbar{display:none}
  footer{grid-template-columns:1fr 1fr}
- .credits{grid-column:1/-1;border-bottom:1px solid var(--line);font-size:12px}
+ html,body{height:auto}
+ .app{height:auto}
+ main{flex:none;height:calc(100vh - 92px);height:calc(100svh - 92px)}
+ .credits{order:3;grid-column:1/-1;border-top:1px solid var(--line);font-size:12px}
  .brand{border-left:0;font-size:18px}
  aside:not(.closed){box-shadow:-4px 0 18px rgba(0,0,0,.25)}
  .maplibregl-popup-content{width:235px}
@@ -106,8 +109,8 @@ footer>*{display:flex;align-items:center;min-height:52px;padding:8px 18px;margin
   <div id="map" role="application" aria-label="Mappa interattiva"></div>
   <aside id="side">
    <button id="handle" type="button" aria-controls="list" aria-expanded="true" aria-label="Chiudi elenco">
-    <svg class="ic-x" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2b2a24" stroke-width="1.6" stroke-linecap="square"><path d="M2 2l12 12M14 2L2 14"/></svg>
-    <svg class="ic-list" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#2b2a24" stroke-width="1.6" stroke-linecap="square"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    <svg class="ic-x" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#373327" stroke-width="1.6" stroke-linecap="square"><path d="M2 2l12 12M14 2L2 14"/></svg>
+    <svg class="ic-list" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#373327" stroke-width="1.6" stroke-linecap="square"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
    </button>
    <div class="side-head"><h3 id="count">Soggetti coinvolti</h3><input id="q" type="search" placeholder="Cerca per nome o luogo…" aria-label="Cerca per nome o luogo" autocomplete="off"></div>
    <ul id="list"></ul>
@@ -135,7 +138,12 @@ const SRC=MAPTILER_KEY
  ?{t:'https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key='+MAPTILER_KEY,a:'<a href="https://www.maptiler.com/copyright/">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>'}
  :{t:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',a:'<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>'};
 const mapEl=document.getElementById('map');
-const map=new maplibregl.Map({container:'map',center:[12,45.2],zoom:mobile()?1.9:3.1,maxPitch:0,attributionControl:false,fadeDuration:0,maxTileCacheSize:700,
+function initZoom(){
+ if(!mobile())return 3.1;
+ const w=mapEl.clientWidth||innerWidth,h=mapEl.clientHeight||innerHeight*.7;
+ return Math.max(.4,Math.log2(.78*Math.min(w,h)*Math.PI/512));   // il globo occupa circa il 78% dello spazio
+}
+const map=new maplibregl.Map({container:'map',center:[12,45.2],zoom:initZoom(),maxPitch:0,attributionControl:false,fadeDuration:0,maxTileCacheSize:700,
  style:{version:8,projection:{type:'globe'},
   sources:{base:{type:'raster',tiles:[SRC.t],tileSize:256,maxzoom:18,attribution:SRC.a}},
   layers:[{id:'base',type:'raster',source:'base',minzoom:5,paint:{'raster-saturation':-0.5,'raster-contrast':-0.08}}]}});
@@ -190,7 +198,7 @@ function pinImg(n,on){
  const d=dia(n),r=Math.min(2,Math.max(1,window.devicePixelRatio||1)),c=document.createElement('canvas');
  c.width=c.height=Math.round(d*r);const x=c.getContext('2d');x.scale(r,r);
  x.fillStyle='#B4B0A5';x.beginPath();x.arc(d/2,d/2,d/2,0,Math.PI*2);x.fill();x.fillStyle=on?'#66FFB3':'#00FF80';x.beginPath();x.arc(d/2,d/2,d/2-2,0,Math.PI*2);x.fill();
- if(n>1){x.fillStyle='#2b2a24';x.textAlign='center';x.textBaseline='middle';x.font=`500 ${d<26?11:d<44?13:15}px 'Instrument Sans',sans-serif`;x.fillText(String(n),d/2,d/2+.5)}
+ if(n>1){x.fillStyle='#373327';x.textAlign='center';x.textBaseline='middle';x.font=`500 ${d<26?11:d<44?13:15}px 'Instrument Sans',sans-serif`;x.fillText(String(n),d/2,d/2+.5)}
  map.addImage(name,x.getImageData(0,0,c.width,c.height),{pixelRatio:r});
 }
 function ringImg(){
@@ -300,9 +308,12 @@ const panel=()=>side.classList.contains('closed')?0:side.offsetWidth;
 function select(d){
  d.g.cur=d.g.items.indexOf(d);
  closePop();
- const la=[d.a[0],d.b[0]],lo=[d.a[1],d.b[1]];
- map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:70,left:70,bottom:70,right:70+panel()},maxZoom:9,duration:1400,easing:ease});
- highlight(d);
+ highlight(d);                                  // il colore della riga cambia sempre
+ if(mobile())setSide(false);                    // da telefono il menù copre la mappa: si chiude dopo la scelta
+ const la=[d.a[0],d.b[0]],lo=[d.a[1],d.b[1]],W=mapEl.clientWidth,H=mapEl.clientHeight;
+ const px=Math.max(10,Math.min(70,(H-60)/2)),pl=Math.max(10,Math.min(70,(W-60)/3)),pr=Math.max(10,Math.min(70+panel(),W-pl-60));
+ try{map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:px,left:pl,bottom:px,right:pr},maxZoom:9,duration:1400,easing:ease})}
+ catch(e){map.easeTo({center:ll(d.a),zoom:5,duration:1400,easing:ease})}
  openGroup(d.g,true);
 }
 

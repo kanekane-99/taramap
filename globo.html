@@ -128,7 +128,7 @@ const SRC=MAPTILER_KEY
  ?{t:'https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key='+MAPTILER_KEY,a:'<a href="https://www.maptiler.com/copyright/">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>'}
  :{t:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',a:'<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>'};
 const mapEl=document.getElementById('map');
-const map=new maplibregl.Map({container:'map',center:[12,45.2],zoom:mobile()?1.9:3.1,maxPitch:0,attributionControl:false,
+const map=new maplibregl.Map({container:'map',center:[12,45.2],zoom:mobile()?1.9:3.1,maxPitch:0,attributionControl:false,fadeDuration:0,maxTileCacheSize:700,
  style:{version:8,projection:{type:'globe'},
   sources:{base:{type:'raster',tiles:[SRC.t],tileSize:256,maxzoom:18,attribution:SRC.a}},
   layers:[{id:'base',type:'raster',source:'base',minzoom:5,paint:{'raster-saturation':-0.5,'raster-contrast':-0.08}}]}});
@@ -142,7 +142,7 @@ const dia=n=>Math.max(16,Math.round(13*Math.sqrt(n)));
 const AOFF={'Santo Stefano':[0,26]};           // piccolo spostamento grafico dei punti di arrivo troppo vicini
 
 // arco lungo il cerchio massimo tra due punti (per il globo)
-function arc(a,b,n=48){
+function arc(a,b,n=24){
  const r=Math.PI/180,P=p=>{const la=p[0]*r,lo=p[1]*r;return[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]};
  const u=P(a),v=P(b),dot=Math.min(1,Math.max(-1,u[0]*v[0]+u[1]*v[1]+u[2]*v[2])),w=Math.acos(dot),out=[];
  if(w<1e-6)return[ll(a),ll(b)];
@@ -320,6 +320,7 @@ document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value
 document.querySelector('main').addEventListener('scroll',e=>{e.target.scrollLeft=0;e.target.scrollTop=0});
 if(mobile())setSide(false);
 const SAT=true;
+const SHARP=false;   // true = immagini satellitari più nitide ma molto più pesanti (solo su computer potenti)
 const BM=['https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',
  'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default//EPSG3857_500m/{z}/{y}/{x}.jpeg',
  'https://map1.vis.earthdata.nasa.gov/wmts-webmerc/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpg'];
@@ -327,8 +328,8 @@ let bmI=0,bmOk=false;
 function addBM(){
  if(bmI>=BM.length)return;
  const id='bm'+bmI;
- map.addSource(id,{type:'raster',tiles:[BM[bmI]],tileSize:256,maxzoom:8,attribution:'Imagery &copy; NASA GIBS'});
- map.addLayer({id,type:'raster',source:id,paint:{'raster-opacity':['interpolate',['linear'],['zoom'],5.5,1,8,0],'raster-fade-duration':120}},'lines');
+ map.addSource(id,{type:'raster',tiles:[BM[bmI]],tileSize:SHARP?128:256,maxzoom:8,attribution:'Imagery &copy; NASA GIBS'});
+ map.addLayer({id,type:'raster',source:id,paint:{'raster-opacity':['interpolate',['linear'],['zoom'],5.5,1,8,0],'raster-fade-duration':0}},'lines');
 }
 // se un indirizzo delle immagini non risponde, prova il successivo
 map.on('error',e=>{if(!SAT||bmOk||e.sourceId!=='bm'+bmI)return;const cur=bmI;setTimeout(()=>{if(bmI!==cur||bmOk)return;const id='bm'+bmI;if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);bmI++;addBM()},0)});
@@ -377,6 +378,13 @@ const PDF_URL='';
  if(PDF_URL){a.href=PDF_URL;a.setAttribute('download','');return}
  a.addEventListener('click',e=>{e.preventDefault();a.textContent='PDF in arrivo';clearTimeout(t);t=setTimeout(()=>{a.textContent=label},2200)});
 })();
+
+/* ---- misuratore di fluidità: aggiungi #fps alla fine dell'indirizzo della pagina per vederlo in basso a sinistra ---- */
+if(location.hash==='#fps'){
+ const f=document.createElement('div');f.style.cssText='position:absolute;left:8px;bottom:36px;z-index:3000;background:#000;color:#0f0;font:12px monospace;padding:2px 6px';
+ document.querySelector('main').appendChild(f);let n=0,t=performance.now();
+ map.on('render',()=>{n++;const now=performance.now();if(now-t>1000){f.textContent=Math.round(n*1000/(now-t))+' fps';n=0;t=now}});
+}
 </script>
 </body>
 </html>
